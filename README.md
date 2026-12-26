@@ -4,15 +4,15 @@
 
 <p align="center">Salatalık temalı, Türkçe ve özelleştirilebilir Minecraft: Java Edition launcher'ı</p>
 
-<p align="center"><a href="https://github.com/mummilika/HiyarClient/releases/latest/download/HiyarClient-windows.exe"><b>⬇️ Windows için indir (v1.0.0)</b></a></p>
+<p align="center"><a href="https://github.com/mummilika/HiyarClient/releases/latest/download/HiyarClient-windows.zip"><b>⬇️ Windows için indir (v1.0.0)</b></a></p>
 
 > Minecraft: Java Edition'ı satın almış olman gerekir. Hıyar Client resmi bir Minecraft ürünü değildir;
 > Mojang, Microsoft veya Polyfrost ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
 
 ## Kurulum
 
-1. Yukarıdaki bağlantıdan `HiyarClient-windows.exe` dosyasını indir. 64 bit Windows gerekir, kurulum yoktur.
-2. Dosyayı aç. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa dosya bu sayfadan indiyse
+1. Yukarıdaki bağlantıdan `HiyarClient-windows.zip` dosyasını indir ve ayıkla. 64 bit Windows gerekir, kurulum yoktur.
+2. `HiyarClient.exe` dosyasını aç. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa dosya bu sayfadan indiyse
    **Ek bilgi → Yine de çalıştır** de. Dosya dijital olarak imzalı olmadığı için bu uyarı çıkabilir.
 3. İlk açılıştaki hesap adımını **İleri** ile geç.
 4. Bir sürüm seç, **Kullanıcı adı** kutusunu doldur ve **Oyna**'ya bas.

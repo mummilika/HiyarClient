@@ -21,8 +21,10 @@ jobs:
         env:
           FREYA_RENDERER: software
         run: |
-          cp target/release/oneclient_app.exe HiyarClient-windows.exe
-          ./HiyarClient-windows.exe > acilis.log 2>&1 &
+          mkdir HiyarClient
+          cp target/release/oneclient_app.exe HiyarClient/HiyarClient.exe
+          cp LICENSE HiyarClient/LICENSE.txt
+          ./HiyarClient/HiyarClient.exe > acilis.log 2>&1 &
           pid=$!
           sleep 25
           cat acilis.log
@@ -33,15 +35,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           surum=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          sha256sum HiyarClient-windows.exe | tee HiyarClient-windows.exe.sha256
+          7z a HiyarClient-windows.zip HiyarClient
+          ozet=$(sha256sum HiyarClient-windows.zip | cut -d" " -f1)
           {
-            echo "**Windows (64 bit):** \`HiyarClient-windows.exe\` dosyasını indir ve aç. Kurulum gerekmez."
+            echo "**Windows (64 bit):** \`HiyarClient-windows.zip\` dosyasını indir, ayıkla ve \`HiyarClient.exe\` dosyasını aç. Kurulum gerekmez."
             echo
             echo "Minecraft: Java Edition'ı satın almış olman gerekir. Resmi bir Minecraft ürünü değildir."
             echo
-            echo "SHA-256: \`$(cut -d' ' -f1 HiyarClient-windows.exe.sha256)\`"
+            echo "SHA-256: \`$ozet\`"
             echo
             echo "Kaynak kodu GPL-3.0 lisanslıdır ve aşağıdaki **Source code** dosyalarındadır."
           } > notlar.md
-          gh release create "v$surum" HiyarClient-windows.exe HiyarClient-windows.exe.sha256 LICENSE \
+          gh release create "v$surum" HiyarClient-windows.zip \
             --target "$GITHUB_SHA" --title "Hıyar Client $surum" --notes-file notlar.md

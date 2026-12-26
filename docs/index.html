@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hıyar Client indir</title>
+<meta name="description" content="Salatalık temalı, Türkçe Minecraft: Java Edition launcher'ı. Windows için indir.">
+<link rel="icon" href="logo.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+    font: 16px/1.55 "Segoe UI", system-ui, sans-serif; color: #eef7e6;
+    background: linear-gradient(#08120bd9, #08120bd9), #0d1810 url(arkaplan.jpg) center / cover fixed;
+  }
+  main { width: 100%; max-width: 480px; text-align: center; }
+  img { width: 104px; height: 104px; }
+  h1 { margin: 12px 0 4px; font-size: 38px; line-height: 1.15; }
+  p { margin: 0 0 24px; color: #c4d6bb; }
+  .indir {
+    display: block; padding: 16px 20px; border-radius: 12px; background: #2f8a37; color: #fff;
+    font-size: 19px; font-weight: 600; text-decoration: none;
+  }
+  .indir:hover { background: #37a041; }
+  a:focus-visible { outline: 3px solid #d5ec7a; outline-offset: 3px; }
+  #durum { margin: 12px 0 28px; font-size: 14px; }
+  ol { margin: 0 0 28px; padding: 20px 20px 20px 40px; text-align: left; border-radius: 12px; background: #10200fcc; }
+  li + li { margin-top: 8px; }
+  footer { font-size: 13px; color: #a9bda0; }
+  footer a { color: #cfe6a4; }
+</style>
+</head>
+<body>
+<main>
+  <img src="logo.png" alt="">
+  <h1>Hıyar Client</h1>
+  <p>Salatalık temalı, Türkçe Minecraft launcher'ı</p>
+  <a class="indir" id="indir" href="https://github.com/mummilika/HiyarClient/releases/latest/download/HiyarClient-windows.zip">Windows için indir (ZIP)</a>
+  <p id="durum">64 bit Windows için</p>
+  <ol>
+    <li>ZIP'e sağ tıkla, <b>Tümünü ayıkla</b> de.</li>
+    <li><b>HiyarClient.exe</b> dosyasını aç. Windows uyarırsa <b>Ek bilgi → Yine de çalıştır</b> de; dosya dijital olarak imzalı değil.</li>
+    <li>Kullanıcı adını yaz ve <b>Oyna</b>'ya bas.</li>
+  </ol>
+  <footer>
+    Minecraft: Java Edition'ı satın almış olman gerekir. Resmi bir Minecraft ürünü değildir; Mojang veya Microsoft ile bağlantılı değildir.<br>
+    <a href="https://github.com/mummilika/HiyarClient">Kaynak kodu (GPL-3.0)</a> · <a href="https://github.com/mummilika/HiyarClient/releases">Tüm sürümler</a>
+  </footer>
+</main>
+<script>
+  // Windows'ta sayfa açılınca indirme kendiliğinden başlar
+  if (/Windows NT/.test(navigator.userAgent)) {
+    document.getElementById('durum').textContent = 'İndirme başlıyor. Başlamazsa düğmeye bas.';
+    setTimeout(function () { location.href = document.getElementById('indir').href; }, 1000);
+  }
+</script>
+</body>
+</html>
