@@ -1,0 +1,47 @@
+name: Windows sürümünü yayınla
+
+# Actions sekmesinden elle çalışır. Sürüm numarasını Cargo.toml'dan alır
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable && rustup default stable
+      - run: cargo build --release --locked -p oneclient_app
+      - name: Launcher açılıyor mu
+        env:
+          FREYA_RENDERER: software
+        run: |
+          cp target/release/oneclient_app.exe HiyarClient-windows.exe
+          ./HiyarClient-windows.exe > acilis.log 2>&1 &
+          pid=$!
+          sleep 25
+          cat acilis.log
+          kill -0 "$pid"
+          kill "$pid"
+      - name: Yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          surum=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          sha256sum HiyarClient-windows.exe | tee HiyarClient-windows.exe.sha256
+          {
+            echo "**Windows (64 bit):** \`HiyarClient-windows.exe\` dosyasını indir ve aç. Kurulum gerekmez."
+            echo
+            echo "Minecraft: Java Edition'ı satın almış olman gerekir. Resmi bir Minecraft ürünü değildir."
+            echo
+            echo "SHA-256: \`$(cut -d' ' -f1 HiyarClient-windows.exe.sha256)\`"
+            echo
+            echo "Kaynak kodu GPL-3.0 lisanslıdır ve aşağıdaki **Source code** dosyalarındadır."
+          } > notlar.md
+          gh release create "v$surum" HiyarClient-windows.exe HiyarClient-windows.exe.sha256 LICENSE \
+            --target "$GITHUB_SHA" --title "Hıyar Client $surum" --notes-file notlar.md

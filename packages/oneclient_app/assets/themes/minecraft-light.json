@@ -1,0 +1,19 @@
+{
+  "name": "Minecraft Light",
+  "radius_scale": 0,
+  "font": "Minecraft",
+  "mono_font": "Minecraft",
+  "pixel_font_size": 10,
+  "pixel_icons": true,
+  "colors": {
+    "light": true,
+    "page": "#DFF0D2",
+    "page_elevated": "#E7F5DC",
+    "card": "#F0FAE8",
+    "component": "#F6FDF0",
+    "border": "#6F8F6A4D",
+    "text": "#0F2412",
+    "text_secondary": "#48634A",
+    "accent": "#2F8535"
+  }
+}
